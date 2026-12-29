@@ -48,6 +48,7 @@
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -115,7 +116,8 @@ a[aria-current="page"] {
 }
 
 .home .bar {
-  flex: 1; /* fills the viewport above the footer */
+  min-height: 100vh;
+  min-height: 100svh; /* full viewport: row stays perfectly centered */
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -131,6 +133,7 @@ a[aria-current="page"] {
   flex: 1;
   display: flex;
   padding: var(--sides);
+  padding-bottom: calc(var(--sides) + 28px); /* room for the footer */
 }
 
 .column {
@@ -172,8 +175,12 @@ a[aria-current="page"] {
   color: inherit;
 }
 
-/* Copyright line at the bottom of every page */
+/* Copyright line: floats at the bottom without taking layout space,
+   so the home row stays centered in the full viewport */
 .copyright {
+  position: absolute;
+  bottom: 0;
+  left: 0;
   padding: var(--sides);
   font-size: 11px;
   color: #a6a6a6;
