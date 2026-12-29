@@ -63,9 +63,27 @@ a:hover {
   color: var(--hover);
 }
 
+/* Current page (e.g. INFO on the info page): blue instead of underlined */
 a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--hover);
+}
+
+/* Photo shown in the center when hovering the name (home page only) */
+.hover-photo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(260px, 27vw, 480px);
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+  z-index: 10;
+}
+
+.name:hover .hover-photo {
+  opacity: 1;
 }
 
 /* Centered row: name + title on the left, nav on the right */
@@ -114,13 +132,14 @@ a[aria-current="page"] {
   line-height: 1.7;
 }
 
-/* Narrow screens: stacked, left-aligned, block vertically centered */
-@media (max-width: 640px) {
+/* Narrow screens: one left-aligned column, each element on its own line,
+   with a larger gap between the name/title group and the links group */
+@media (max-width: 768px) {
   .bar {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 24px;
+    gap: 36px;
   }
 
   .sub .bar {
@@ -128,7 +147,8 @@ a[aria-current="page"] {
   }
 
   .group {
-    flex-wrap: wrap;
-    row-gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 }
